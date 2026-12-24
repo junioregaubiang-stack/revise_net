@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planning</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../scripts/main.js" type="module"></script>
+</head>
+<body data-protege>
+  <header>
+    <h1>Mon planning</h1>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="tableau-de-bord.html">Tableau de bord</a>
+      <a href="planning.html" aria-current="page">Planning</a>
+      <a href="ajouter.html">Ajouter</a>
+    </nav>
+  </header>
+
+  <main>
+    <button type="button" id="bouton-agenda">Ajouter à mon agenda</button>
+    <p id="message-agenda"></p>
+    <h2>Sauvegarde</h2>
+    <button type="button" id="bouton-exporter">Sauvegarder mes données</button>
+    <label for="fichier-importer">Restaurer une sauvegarde</label>
+    <input type="file" id="fichier-importer" accept=".json,application/json">
+    <p id="message-sauvegarde"></p>
+
+    <h2>Une révision à la fois</h2>
+    <ul id="liste-google"></ul>
+
+    <details>
+      <summary>Comment ajouter les rappels à mon agenda ?</summary>
+      <ol>
+        <li>Touche le bouton ci-dessus.</li>
+        <li>Ouvre revisions.ics dans tes téléchargements et choisis ton agenda.</li>
+        <li>Si rien ne s’ouvre, importe le fichier sur calendar.google.com depuis un ordinateur : Paramètres, puis Importer et exporter.</li>
+      </ol>
+      <a href="https://support.google.com/calendar/answer/37118?hl=fr">Aide officielle Google Agenda</a>
+    </details>
+
+    <!-- Les 3 onglets -->
+    <nav>
+      <a href="#jour">Du jour</a>
+      <a href="#lecons">Mes leçons</a>
+      <a href="#progression-section">Progression</a>
+    </nav>
+
+    <section id="jour">
+      <h2>À réviser aujourd’hui</h2>
+      <p id="date-du-jour"></p>
+      <table>
+        <thead>
+          <tr><th>Heure</th><th>Notion</th><th>Action</th></tr>
+        </thead>
+        <tbody id="liste-du-jour"></tbody>
+      </table>
+      <p id="message-vide">Rien à réviser pour le moment.</p>
+    </section>
+
+    <section id="lecons">
+      <h2>Mes leçons</h2>
+      <div id="liste-lecons"></div>
+    </section>
+
+    <section id="progression-section">
+      <h2>Progression</h2>
+      <div id="progression"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../scripts/main.js" type="module"></script>
+</head>
+<body data-protege>
+  <header>
+    <h1 id="salutation">Bonjour</h1>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="tableau-de-bord.html" aria-current="page">Tableau de bord</a>
+      <a href="planning.html">Planning</a>
+      <a href="ajouter.html">Ajouter</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="tableau-de-bord">
+    <h2>Voici votre planning de révision d’aujourd’hui</h2>
+    <p id="date-du-jour"></p>
+    <table>
+      <thead>
+        <tr><th>Heure</th><th>Notion</th><th>Action</th></tr>
+      </thead>
+      <tbody id="liste-du-jour"></tbody>
+    </table>
+    <p id="message-vide">Rien à réviser pour le moment.</p>
+    </div>
+  </main>
+</body>
+</html>

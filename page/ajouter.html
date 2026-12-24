@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter une notion</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../scripts/main.js" type="module"></script>
+</head>
+<body data-protege>
+  <header>
+    <h1>Mes révisions</h1>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="tableau-de-bord.html">Tableau de bord</a>
+      <a href="planning.html">Planning</a>
+      <a href="ajouter.html" aria-current="page">Ajouter</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Qu'as-tu appris aujourd'hui ?</h2>
+
+    <details>
+      <summary>Mes disponibilités</summary>
+      <form id="form-dispo">
+        <p>Jours où je ne peux pas réviser :</p>
+          <label><input type="checkbox" class="jour-occupe" value="1"> Lundi</label>
+          <label><input type="checkbox" class="jour-occupe" value="2"> Mardi</label>
+          <label><input type="checkbox" class="jour-occupe" value="3"> Mercredi</label>
+          <label><input type="checkbox" class="jour-occupe" value="4"> Jeudi</label>
+          <label><input type="checkbox" class="jour-occupe" value="5"> Vendredi</label>
+          <label><input type="checkbox" class="jour-occupe" value="6"> Samedi</label>
+          <label><input type="checkbox" class="jour-occupe" value="0"> Dimanche</label>
+        <p>Heures occupées :</p>
+          <label>Occupé 1 de <input type="time" class="debut"></label>
+          <label>à <input type="time" class="fin"></label>
+          <label>Occupé 2 de <input type="time" class="debut"></label>
+          <label>à <input type="time" class="fin"></label>
+        <p>Dates précises occupées :</p>
+          <input type="date" class="date-occupee" aria-label="Date occupée 1">
+          <input type="date" class="date-occupee" aria-label="Date occupée 2">
+          <input type="date" class="date-occupee" aria-label="Date occupée 3">
+        <button type="submit">Enregistrer mes disponibilités</button>
+      </form>
+      <p id="message-dispo"></p>
+    </details>
+
+    <form id="form-ajout">
+      <label for="titre">Titre de la notion</label>
+      <input type="text" id="titre" placeholder="Les variables en Python" maxlength="80" required>
+
+      <label for="heure">Heure de révision</label>
+      <input type="time" id="heure" value="18:00" required>
+
+      <label><input type="radio" name="mode" id="mode-auto" checked> Automatique</label>
+      <label><input type="radio" name="mode" id="mode-manuel"> Manuel</label>
+
+      <fieldset id="dates-manuelles">
+        <legend>Tes jours de révision (1 à 6)</legend>
+        <input type="date" class="date-choisie" aria-label="Date 1">
+        <input type="date" class="date-choisie" aria-label="Date 2">
+        <input type="date" class="date-choisie" aria-label="Date 3">
+        <input type="date" class="date-choisie" aria-label="Date 4">
+        <input type="date" class="date-choisie" aria-label="Date 5">
+        <input type="date" class="date-choisie" aria-label="Date 6">
+        <label><input type="checkbox" id="completer"> Compléter automatiquement</label>
+      </fieldset>
+
+      <button type="submit">Ajouter au planning</button>
+    </form>
+
+    <!-- main.js écrira ici un message après l'ajout -->
+    <p id="confirmation"></p>
+  </main>
+</body>
+</html>

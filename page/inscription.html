@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../scripts/main.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1>Inscription</h1>
+    <nav>
+      <a href="../index.html">Accueil</a>
+      <a href="inscription.html" aria-current="page">Inscription</a>
+      <a href="connexion.html">Connexion</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="numero-etape"></p>
+    <form id="form-inscription" novalidate>
+      <fieldset class="etape">
+        <legend>Toi</legend>
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" maxlength="80">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" maxlength="80">
+        <label for="pays">Pays</label>
+        <input type="text" id="pays" maxlength="80" value="Gabon">
+        <label for="ville">Ville</label>
+        <input type="text" id="ville" maxlength="80">
+        <button type="submit">Suivant</button>
+      </fieldset>
+
+      <fieldset class="etape" hidden>
+        <legend>Tes disponibilités</legend>
+        <p>Jours où je ne peux pas réviser :</p>
+          <label><input type="checkbox" class="jour-occupe" value="1"> Lundi</label>
+          <label><input type="checkbox" class="jour-occupe" value="2"> Mardi</label>
+          <label><input type="checkbox" class="jour-occupe" value="3"> Mercredi</label>
+          <label><input type="checkbox" class="jour-occupe" value="4"> Jeudi</label>
+          <label><input type="checkbox" class="jour-occupe" value="5"> Vendredi</label>
+          <label><input type="checkbox" class="jour-occupe" value="6"> Samedi</label>
+          <label><input type="checkbox" class="jour-occupe" value="0"> Dimanche</label>
+        <p>Heures occupées :</p>
+          <label>Occupé 1 de <input type="time" class="debut"></label>
+          <label>à <input type="time" class="fin"></label>
+          <label>Occupé 2 de <input type="time" class="debut"></label>
+          <label>à <input type="time" class="fin"></label>
+        <p>Dates précises occupées :</p>
+          <input type="date" class="date-occupee" aria-label="Date occupée 1">
+          <input type="date" class="date-occupee" aria-label="Date occupée 2">
+          <input type="date" class="date-occupee" aria-label="Date occupée 3">
+        <button type="submit">Suivant</button>
+        <button type="button" class="retour">Retour</button>
+      </fieldset>
+
+      <fieldset class="etape" hidden>
+        <legend>Ton compte</legend>
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" maxlength="80">
+        <label for="mdp">Mot de passe (8 caractères minimum)</label>
+        <div class="champ-mdp">
+          <input type="password" id="mdp" maxlength="80">
+          <button type="button" class="oeil" data-champ="mdp" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button>
+        </div>
+        <label for="mdp2">Confirme le mot de passe</label>
+        <div class="champ-mdp">
+          <input type="password" id="mdp2" maxlength="80">
+          <button type="button" class="oeil" data-champ="mdp2" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button>
+        </div>
+        <label><input type="checkbox" id="conditions"> J’accepte les <a href="conditions.html" target="_blank">conditions d’utilisation</a></label>
+        <button type="submit">Créer mon compte</button>
+        <button type="button" class="retour">Retour</button>
+      </fieldset>
+    </form>
+    <p id="message-inscription"></p>
+    <p id="vers-tableau" hidden><a href="tableau-de-bord.html">Aller à mon tableau de bord</a></p>
+  </main>
+</body>
+</html>
