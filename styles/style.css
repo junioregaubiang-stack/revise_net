@@ -1,0 +1,187 @@
+/* 1. Couleurs réutilisées partout */
+:root {
+  --fond: #f6f7fb;
+  --carte: #ffffff;
+  --texte: #1d2233;
+  --accent: #3451d1;
+  --bordure: #d9dcea;
+}
+
+/* 2. Bases */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* 3. Menu */
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  flex: 1;
+  padding: 0.7rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+nav a[aria-current="page"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* 4. Formulaire */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+}
+
+button {
+  margin-top: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* 5. Tableau */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--carte);
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* 6. Une seule section visible à la fois */
+main section { display: none; }
+main section:target,
+main:not(:has(section:target)) #jour { display: block; }
+
+/* 7. Dates visibles seulement en mode manuel */
+#dates-manuelles { display: none; }
+form:has(#mode-manuel:checked) #dates-manuelles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* 8. Menu à 4 liens : passe à la ligne si l'écran est étroit */
+nav { flex-wrap: wrap; }
+
+/* 9. Page d'accueil : un cadre par partie */
+.accueil .carte {
+  margin-top: 1rem;
+  padding: 0 1rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 0.75rem;
+}
+
+/* 10. Lien en forme de bouton */
+.bouton {
+  display: block;
+  padding: 0.8rem;
+  text-align: center;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 0.5rem;
+}
+
+/* 11. Étapes de l'inscription */
+.etape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.75rem;
+}
+.etape[hidden] { display: none; }
+
+/* 12. Champ mot de passe avec bouton œil */
+.champ-mdp { display: flex; gap: 0.5rem; }
+.champ-mdp input { flex: 1; min-width: 0; }
+.champ-mdp .oeil { margin-top: 0; }
+
+/* 13. Menu latéral à gauche */
+header { padding-left: 3.5rem; min-height: 3rem; }
+.bouton-menu {
+  position: fixed; /* reste en place quand on défile */
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  margin: 0;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+}
+header nav.tiroir {
+  position: fixed;
+  top: 0;
+  bottom: 0; /* toute la hauteur */
+  left: 0;
+  z-index: 20;
+  width: min(75%, 18rem);
+  padding: 4.5rem 1rem 1rem;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  overflow-y: auto;
+  background: var(--carte);
+  box-shadow: 0 0 1rem rgb(0 0 0 / 25%);
+  transform: translateX(-100%); /* caché à gauche */
+  visibility: hidden;
+  transition: transform 0.25s, visibility 0.25s;
+}
+header nav.tiroir a { flex: none; }
+header nav.tiroir button { flex: none; }
+header nav.tiroir.ouvert { transform: translateX(0); visibility: visible; }
+.voile.ouvert {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 40%);
+}
+
+/* 14. En-tête fixe et titre aéré */
+body { padding-top: 0; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  min-height: 4.5rem;
+  align-content: center; /* centre le titre en hauteur */
+  margin: 0 -1rem 1.5rem; /* va jusqu'aux bords */
+  padding: 0.75rem 1rem 0.75rem 4.75rem;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+}
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
