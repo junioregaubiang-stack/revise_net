@@ -185,3 +185,43 @@ header h1 {
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
+
+/* 15. Finitions : cartes, statistiques, mode sombre */
+:root { color-scheme: light dark; }
+body { line-height: 1.5; }
+h2 { font-size: 1.2rem; }
+a { color: var(--accent); }
+button { font-weight: 600; cursor: pointer; }
+input, button { min-height: 3rem; }
+input[type="checkbox"], input[type="radio"] { min-height: 0; }
+:focus-visible { outline: 3px solid #f0a020; outline-offset: 2px; }
+form, table, details {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+table { padding: 0; overflow: hidden; }
+li { margin-bottom: 0.5rem; }
+.stats { display: flex; gap: 0.5rem; }
+.stats div {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 0.75rem;
+}
+.stats strong { display: block; font-size: 1.6rem; color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #10131c;
+    --carte: #1a1f2e;
+    --texte: #e8eaf4;
+    --accent: #5b76ee;
+    --bordure: #30374d;
+  }
+  a, .stats strong, header nav a { color: #a9b8ff; }
+  .bouton, header nav a[aria-current="page"] { color: #ffffff; }
+}
