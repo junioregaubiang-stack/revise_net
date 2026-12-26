@@ -16,6 +16,13 @@ export function initConnexion() {
     event.preventDefault();
     const email = document.querySelector("#email-connexion").value.trim();
     const mdp = document.querySelector("#mdp-connexion").value;
+    // Après 5 essais ratés : une minute d'attente
+    const essais = Number(localStorage.getItem("essais") ?? 0);
+    const attente = Number(localStorage.getItem("attente") ?? 0);
+    if (Date.now() < attente) {
+      message.textContent = "Trop d’essais. Attends une minute.";
+      return;
+    }
     try {
       if (!estInscrit()) {
         message.textContent = "Aucun compte sur ce téléphone.";
@@ -25,9 +32,13 @@ export function initConnexion() {
       const correct = email.toLowerCase() === profil.email.toLowerCase()
         && await empreindre(mdp, profil.sel) === profil.empreinte;
       if (!correct) {
+        const n = essais + 1;
+        localStorage.setItem("essais", n % 5);
+        if (n >= 5) localStorage.setItem("attente", Date.now() + 60000);
         message.textContent = "E-mail ou mot de passe incorrect.";
         return;
       }
+      localStorage.removeItem("essais");
       ouvrirSession();
       location.replace("tableau-de-bord.html");
     } catch (erreur) {

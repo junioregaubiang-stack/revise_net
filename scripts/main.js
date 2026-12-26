@@ -11,13 +11,18 @@ import { initConnexion, initDeconnexion } from "./connexion.js";
 import { initOeil } from "./oeil.js";
 import { initSauvegarde } from "./sauvegarde.js";
 import { initMenu } from "./menu.js";
+import { initStats } from "./stats.js";
+import { initPwa } from "./pwa.js";
 
 function afficher() {
   initAffichage();
   initLecons();
 }
 
+initPwa();
+
 if (accesAutorise()) {
+  initStats();
   initMenu(); // avant initDeconnexion
   initFormulaire();
   initRappel();

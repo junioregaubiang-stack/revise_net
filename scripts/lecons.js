@@ -1,4 +1,4 @@
-import { lireRevisions } from "./stockage.js";
+import { lireRevisions, enregistrerRevisions } from "./stockage.js";
 
 // Regroupe les 5 révisions d'une même leçon
 function grouperLecons(revisions) {
@@ -6,7 +6,7 @@ function grouperLecons(revisions) {
   for (const r of revisions) {
     const cle = r.id.split("-")[0]; // début commun de l'id
     if (!lecons.has(cle)) {
-      lecons.set(cle, { titre: r.titre, total: 0, faites: 0 });
+      lecons.set(cle, { cle, titre: r.titre, total: 0, faites: 0 });
     }
     const lecon = lecons.get(cle);
     lecon.total++;
@@ -15,11 +15,48 @@ function grouperLecons(revisions) {
   return [...lecons.values()];
 }
 
-function creerListe(lecons) {
+// Retire toutes les révisions d'une leçon, après confirmation
+function supprimerLecon(lecon) {
+  if (!confirm(`Supprimer « ${lecon.titre} » et ses révisions ?`)) return;
+  try {
+    enregistrerRevisions(lireRevisions()
+      .filter((r) => r.id.split("-")[0] !== lecon.cle));
+    location.reload(); // met toutes les listes à jour
+  } catch (erreur) {
+    console.error(erreur);
+    alert("Impossible de supprimer la leçon.");
+  }
+}
+
+function renommerLecon(lecon) {
+  const titre = prompt("Nouveau titre :", lecon.titre)?.trim().slice(0, 80);
+  if (!titre) return;
+  try {
+    enregistrerRevisions(lireRevisions().map((r) =>
+      r.id.split("-")[0] === lecon.cle ? { ...r, titre } : r));
+    location.reload();
+  } catch (erreur) {
+    console.error(erreur);
+    alert("Impossible de modifier la leçon.");
+  }
+}
+
+function creerListe(lecons, avecSuppression = false) {
   const liste = document.createElement("ul");
   for (const l of lecons) {
     const ligne = document.createElement("li");
     ligne.textContent = `${l.titre} (${l.faites}/${l.total})`;
+    if (avecSuppression) {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.textContent = "Supprimer";
+      bouton.addEventListener("click", () => supprimerLecon(l));
+      const modifier = document.createElement("button");
+      modifier.type = "button";
+      modifier.textContent = "Modifier";
+      modifier.addEventListener("click", () => renommerLecon(l));
+      ligne.append(" ", modifier, " ", bouton);
+    }
     liste.append(ligne);
   }
   return liste;
@@ -35,7 +72,7 @@ export function initLecons() {
 
     if (toutes) {
       toutes.textContent = ""; // vide avant de redessiner
-      toutes.append(lecons.length ? creerListe(lecons)
+      toutes.append(lecons.length ? creerListe(lecons, true)
         : "Aucune leçon enregistrée.");
     }
 
